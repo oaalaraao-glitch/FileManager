@@ -3,8 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Элементы решения/">
-    <File Path=".gitignore" />
-  </Folder>
-  <Project Path="FileManager/FileManager.vcxproj" />
+  <Folder Name="/Элементы решения/" />
+  <Project Path="FileManager/FileManager.vcxproj" Id="c8b5c0ae-70be-4a59-861b-e567324431ec" />
 </Solution>

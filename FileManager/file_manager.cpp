@@ -1,44 +1,20 @@
-#include <iostream>
-#include <filesystem>
-#include <fstream>
-#include <string>
-#include <vector>
+#include "file_manager.h"
 
 
-
-class FileSystemNode
-{
-public:
-    std::string name;
-    virtual void showInfo() = 0;
-    virtual ~FileSystemNode() {}
-};
-
-class File : public FileSystemNode 
-{
-public:
-    File(std::string n) { name = n; }
-    void showInfo() override 
+    void File :: showInfo()
     {
         std::cout << "файл " << name << std::endl;
     }
-};
 
-class Folder : public FileSystemNode 
-{
-public:
-    Folder(std::string n) {   name = n; }
-    void showInfo() override 
+    void Folder::showInfo()
     {
         std::cout << "папка " << name << std::endl;
     }
-};
 
-class FileManager 
-{
-public:
+
     // 1. Показ содержимого
-    void showContents() {
+    void FileManager:: showContents()
+    {
         std::cout << "\nТекущая папка: " << std::filesystem::current_path() << std::endl;
         for (auto& item : std::filesystem::directory_iterator(std::filesystem::current_path()))
         {
@@ -51,7 +27,7 @@ public:
     }
 
     // 2. Создание папки
-    void createFolder() 
+    void FileManager::createFolder()
     {
         std::string name;
         std::cout << "Имя папки: "; std::cin >> name;
@@ -63,7 +39,7 @@ public:
     }
 
     // 3. Создание файла
-    void createFile() 
+    void FileManager:: createFile()
     {
         std::string name;
         std::cout << "Имя файла (например test.txt): "; std::cin >> name;
@@ -77,7 +53,7 @@ public:
     }
 
     // 4. Удаление
-    void removeItem() 
+    void FileManager:: removeItem()
     {
         std::string name;
         std::cout << "Что удалить? ";
@@ -87,7 +63,7 @@ public:
     }
 
     // 5. Переименование
-    void renameItem() 
+    void FileManager:: renameItem()
     {
         std::string oldName, newName;
         std::cout << "Старое имя: ";
@@ -103,7 +79,7 @@ public:
     }
 
     // 6. Копирование
-    void copyItem() 
+    void FileManager::copyItem()
     {
         std::string source, dest;
         std::cout << "Что копируем? ";
@@ -122,7 +98,7 @@ public:
     }
 
     // 7. Размер
-    void showSize() 
+    void FileManager:: showSize()
     {
         std::string name;
         std::cout << "Имя файла/папки: "; std::cin >> name;
@@ -148,7 +124,7 @@ public:
     }
 
     // 8. Поиск по маске
-    void searchByMask() 
+    void FileManager:: searchByMask()
     {
         std::string mask;
         std::cout << "Введите маску (например, *.txt): "; 
@@ -164,4 +140,3 @@ public:
             }
         }
     }
-};
